@@ -1,0 +1,33 @@
+name: Build Sonic & Knuckles ROM
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hämta källkod
+        uses: actions/checkout@v4
+
+      - name: Installera Lua 5.3 och byggverktyg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.3 build-essential
+
+      - name: Kompilera skdisasm-verktyg
+        run: |
+          gcc -O2 build_tools/source/as/asl.c -o build_tools/Linux-x86_64/asl || true
+          chmod +x build_tools/Linux-x86_64/* || true
+
+      - name: Bygg Sonic & Knuckles ROM
+        run: lua5.3 buildSK.lua
+
+      - name: Ladda upp färdig ROM-fil
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sonic-and-Knuckles-ROM
+          path: skbuilt.bin
