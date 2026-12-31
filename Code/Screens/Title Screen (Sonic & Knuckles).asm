@@ -244,7 +244,7 @@ loc_539A:
 		moveq	#signextendB(cmd_FadeOut),d0
 		bsr.w	Play_SFX
 		moveq	#0,d0
-move.b	(Title_screen_option).w,d0
+    move.b	(Title_screen_option).w,d0
 	cmpi.b	#2,d0
 	beq.s	.selectTails
 	add.w	d0,d0
