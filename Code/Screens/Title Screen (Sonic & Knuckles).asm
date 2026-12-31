@@ -244,11 +244,18 @@ loc_539A:
 		moveq	#signextendB(cmd_FadeOut),d0
 		bsr.w	Play_SFX
 		moveq	#0,d0
-		move.b	(Title_screen_option).w,d0
-		cmpi.b	#2,d0
-		bhs.w	loc_5464
-		add.w	d0,d0
-		addq.w	#1,d0
+			move.b	(Title_screen_option).w,d0
+	cmpi.b	#2,d0
+	beq.s	.selectTails
+	bhs.w	loc_5464
+	add.w	d0,d0
+	addq.w	#1,d0
+	bra.s	.setOption
+
+.selectTails:
+	moveq	#2,d0
+
+.setOption:
 		move.w	d0,(Player_option).w
 		move.w	#$700,d0
 		move.w	d0,(Current_zone_and_act).w
@@ -779,7 +786,7 @@ Obj_SKTitle_IconDisplay:
 		move.b	#-8,$27(a0)
 		subq.b	#1,d2
 		bcc.s	loc_5B6E
-		move.b	#1,d2
+		move.b	#2,d2
 
 loc_5B6E:
 		btst	#button_down,d0
@@ -787,7 +794,6 @@ loc_5B6E:
 		addq.b	#8,angle(a0)			; if up was pressed, rotate forward
 		move.b	#8,$27(a0)
 		addq.b	#1,d2
-		andi.b	#1,d2
 		cmpi.b	#3,d2
 		blo.s	loc_5B8C
 		moveq	#0,d2
