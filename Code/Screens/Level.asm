@@ -298,7 +298,7 @@ locK_6268:
 
 loc_4902:
 	else
-		cmpi.w	#2,(Player_mode).w
+		cmpi.w	#3,(Player_mode).w
 		bhs.s	locK_62B6
 		tst.b	(Last_star_post_hit).w
 		beq.w	locK_62FE
