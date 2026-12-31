@@ -244,10 +244,9 @@ loc_539A:
 		moveq	#signextendB(cmd_FadeOut),d0
 		bsr.w	Play_SFX
 		moveq	#0,d0
-			move.b	(Title_screen_option).w,d0
+move.b	(Title_screen_option).w,d0
 	cmpi.b	#2,d0
 	beq.s	.selectTails
-	bhs.w	loc_5464
 	add.w	d0,d0
 	addq.w	#1,d0
 	bra.s	.setOption
@@ -256,7 +255,8 @@ loc_539A:
 	moveq	#2,d0
 
 .setOption:
-		move.w	d0,(Player_option).w
+	move.w	d0,(Player_option).w
+
 		move.w	#$700,d0
 		move.w	d0,(Current_zone_and_act).w
 		move.w	d0,(Apparent_zone_and_act).w
