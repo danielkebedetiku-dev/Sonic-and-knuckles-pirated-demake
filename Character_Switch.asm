@@ -1,7 +1,6 @@
 ; ===========================================================================
 ; Character_Switch.asm
 ; Växlar mellan Sonic och Knuckles med C-knappen när som helst
-; (Använder alla befintliga Sonic- och Knuckles-filer i skdisasm)
 ; ===========================================================================
 
 Character_SwitchCheck:
@@ -31,7 +30,7 @@ Character_SwitchCheck:
         ; Kopiera Knuckles färgpall till Palette Line 0
         lea     (Pal_Knuckles).l,a1
         lea     (Normal_palette).w,a2
-        moveq   #7,d0                           ; 8 longwords = 16 färger (32 bytes)
+        moveq   #7,d0                           ; 8 longwords = 16 färger
 .palLoopK:
         move.l  (a1)+,(a2)+
         dbf     d0,.palLoopK
@@ -41,7 +40,7 @@ Character_SwitchCheck:
 ; Ladda tillbaka Sonics kod, mappings, DPLC och färgpall
 ; ---------------------------------------------------------------------------
 .switchToSonic:
-        move.w  #1,(Player_mode).w              ; Sätt spelläge till enbart Sonic
+        move.w  #1,(Player_mode).w              ; Sätt spelläge till Sonic
         move.b  #0,character_id(a0)             ; Karaktärs-ID 0 = Sonic
         move.l  #Obj_Sonic,(a0)                 ; Peka om objektet till Sonics kod
         move.l  #Map_Sonic,mappings(a0)         ; Ladda Sonics sprite-mappings
@@ -50,7 +49,7 @@ Character_SwitchCheck:
         ; Kopiera Sonics färgpall till Palette Line 0
         lea     (Pal_Sonic).l,a1
         lea     (Normal_palette).w,a2
-        moveq   #7,d0                           ; 8 longwords = 16 färger (32 bytes)
+        moveq   #7,d0                           ; 8 longwords = 16 färger
 .palLoopS:
         move.l  (a1)+,(a2)+
         dbf     d0,.palLoopS
